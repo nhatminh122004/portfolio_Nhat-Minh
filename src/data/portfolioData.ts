@@ -338,30 +338,87 @@ export const portfolioData = {
     },
   ] as AchievementItem[],
 
-  education: {
-    institution: {
-      vi: 'Trường Đại Học Ngoại Ngữ - Tin Học TP.HCM (HUFLIT)',
-      en: 'Ho Chi Minh City University of Foreign Languages - Information Technology (HUFLIT)',
+  education: [
+    {
+      id: 'edu-dthu',
+      logo: './images/schools/dthu-logo.png',
+      programLabel: {
+        vi: 'Văn Bằng 2 Đại Học',
+        en: "Second Bachelor's Degree",
+      },
+      institution: {
+        vi: 'Trường Đại Học Đồng Tháp (DThU)',
+        en: 'Dong Thap University (DThU)',
+      },
+      degree: {
+        vi: 'Văn Bằng 2 Cử Nhân Ngôn Ngữ Anh',
+        en: 'Second Bachelor of English Language',
+      },
+      faculty: {
+        vi: 'Khoa Ngoại Ngữ • DThU',
+        en: 'Faculty of Foreign Languages • DThU',
+      },
+      major: {
+        vi: 'Ngôn Ngữ Anh',
+        en: 'English Language',
+      },
+      specialization: null,
+      period: {
+        vi: '2026',
+        en: '2026',
+      },
+      status: {
+        vi: 'Đang học',
+        en: 'In Progress',
+      },
+      isGraduated: false,
+      statusNote: {
+        vi: 'Theo học chương trình Văn bằng 2 ngành Ngôn Ngữ Anh nhằm mở rộng tư duy ngôn ngữ học thuật và giao tiếp chuyên môn, kết hợp nền tảng công nghệ để tăng tốc nghiên cứu AI, làm việc xuyên biên giới và hội nhập quốc tế.',
+        en: "Pursuing a Second Bachelor's Degree in English Language to master academic and professional communication, pairing linguistic fluency with technical expertise for AI research, cross-border collaboration, and global integration.",
+      },
     },
-    degree: {
-      vi: 'Cử Nhân Công Nghệ Thông Tin (Đã tốt nghiệp)',
-      en: 'Bachelor of Science in Information Technology (Graduated)',
+    {
+      id: 'edu-huflit',
+      logo: './images/schools/huflit-logo.png',
+      programLabel: {
+        vi: 'Bậc Đại Học Chính Quy',
+        en: 'Undergraduate Degree Program',
+      },
+      institution: {
+        vi: 'Trường Đại Học Ngoại Ngữ - Tin Học TP.HCM (HUFLIT)',
+        en: 'Ho Chi Minh City University of Foreign Languages - Information Technology (HUFLIT)',
+      },
+      degree: {
+        vi: 'Bằng Cử Nhân Công Nghệ Thông Tin',
+        en: 'Bachelor of Information Technology',
+      },
+      faculty: {
+        vi: 'Khoa Công Nghệ Thông Tin • HUFLIT',
+        en: 'Faculty of Information Technology • HUFLIT',
+      },
+      major: {
+        vi: 'Công Nghệ Thông Tin',
+        en: 'Information Technology',
+      },
+      specialization: {
+        vi: 'Công Nghệ Phần Mềm',
+        en: 'Software Engineering',
+      },
+      period: {
+        vi: '2022 - 2026 (Đã tốt nghiệp)',
+        en: '2022 - 2026 (Graduated)',
+      },
+      status: {
+        vi: 'Đã tốt nghiệp',
+        en: 'Graduated',
+      },
+      isGraduated: true,
+      statusNote: {
+        vi: 'Chương trình đào tạo chuẩn quốc tế, trang bị tư duy giải thuật, phát triển phần mềm chuyên sâu và phương pháp luận kỹ thuật phần mềm. Đã chính thức tốt nghiệp.',
+        en: 'High-standard curriculum fostering software engineering principles, algorithm thinking, and scalable system design. Officially graduated.',
+      },
     },
-    major: {
-      vi: 'Công Nghệ Thông Tin',
-      en: 'Information Technology',
-    },
-    specialization: {
-      vi: 'Công Nghệ Phần Mềm',
-      en: 'Software Engineering',
-    },
-    period: '2022 - 2026 (Đã tốt nghiệp)',
-    periodEn: '2022 - 2026 (Graduated)',
-    statusNote: {
-      vi: 'Chương trình đào tạo chuẩn quốc tế, trang bị tư duy giải thuật, phát triển phần mềm chuyên sâu và phương pháp luận kỹ thuật phần mềm. Đã chính thức tốt nghiệp.',
-      en: 'High-standard curriculum fostering software engineering principles, algorithm thinking, and scalable system design. Officially graduated.',
-    },
-  },
+  ],
 
   certifications: [
     {

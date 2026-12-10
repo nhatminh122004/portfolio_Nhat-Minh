@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  GraduationCap,
   Award,
   BookOpen,
   Clock,
@@ -63,78 +62,123 @@ export const Education: React.FC<EducationProps> = ({ lang }) => {
           </div>
         </div>
 
-        {/* 1. UNIVERSITY DEGREE CARD */}
-        <div className="p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-space-900 via-space-900 to-space-850 border border-cyan/30 shadow-2xl relative overflow-hidden group">
-          {/* Top Accent Flare */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-cyan/10 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan/20 transition-all duration-500" />
+        {/* 1. UNIVERSITY DEGREE CARDS */}
+        <div className="space-y-6">
+          {education.map((edu) => (
+            <div
+              key={edu.id}
+              className={`p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-space-900 via-space-900 to-space-850 border ${
+                edu.isGraduated ? 'border-cyan/30' : 'border-sky-400/35'
+              } shadow-2xl relative overflow-hidden group`}
+            >
+              {/* Top Accent Flare */}
+              <div
+                className={`absolute top-0 right-0 w-80 h-80 ${
+                  edu.isGraduated
+                    ? 'bg-cyan/10 group-hover:bg-cyan/20'
+                    : 'bg-sky-400/10 group-hover:bg-sky-400/20'
+                } rounded-full blur-3xl pointer-events-none transition-all duration-500`}
+              />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan/10 border border-cyan/30 flex items-center justify-center text-cyan shadow-[0_0_20px_rgba(0,229,255,0.2)]">
-                    <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7" />
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-8 space-y-4">
+                  <div className="flex items-center justify-between gap-3 flex-wrap">
+                    <div className="flex items-center gap-3.5 sm:gap-4">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/95 p-1.5 border border-cyan/30 flex items-center justify-center shadow-[0_0_20px_rgba(0,229,255,0.2)] flex-shrink-0 overflow-hidden">
+                        <img
+                          src={edu.logo}
+                          alt={edu.institution[lang]}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400 block">
+                          {edu.programLabel[lang]}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display text-white">
+                          {edu.institution[lang]}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan/15 border border-cyan/40 text-xs font-mono text-cyan font-semibold">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>{edu.period[lang]}</span>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400 block">
-                      {lang === 'vi' ? 'Bậc Đại Học Chính Quy' : 'Undergraduate Degree Program'}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display text-white">
-                      {education.institution[lang]}
-                    </h3>
+
+                  <div
+                    className={`grid grid-cols-1 ${
+                      edu.specialization ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+                    } gap-4 py-4 my-2 border-y border-space-800`}
+                  >
+                    <div>
+                      <span className="text-slate-400 font-mono text-xs block mb-1">
+                        {lang === 'vi' ? 'Ngành:' : 'Major:'}
+                      </span>
+                      <span className="text-white font-semibold text-sm sm:text-base">
+                        {edu.major[lang]}
+                      </span>
+                    </div>
+                    {edu.specialization && (
+                      <div>
+                        <span className="text-slate-400 font-mono text-xs block mb-1">
+                          {lang === 'vi' ? 'Chuyên ngành:' : 'Specialization:'}
+                        </span>
+                        <span className="text-cyan font-semibold text-sm sm:text-base">
+                          {edu.specialization[lang]}
+                        </span>
+                      </div>
+                    )}
+                    <div>
+                      <span className="text-slate-400 font-mono text-xs block mb-1">
+                        {lang === 'vi' ? 'Trạng thái tốt nghiệp:' : 'Status:'}
+                      </span>
+                      <span
+                        className={`font-mono text-xs flex items-center gap-1.5 font-semibold ${
+                          edu.isGraduated ? 'text-emerald-400' : 'text-cyan'
+                        }`}
+                      >
+                        <span
+                          className={`w-2 h-2 rounded-full ${
+                            edu.isGraduated
+                              ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]'
+                              : 'bg-cyan shadow-[0_0_8px_#00e5ff] animate-pulse'
+                          }`}
+                        />
+                        {edu.status[lang]}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-light">
+                    {edu.statusNote[lang]}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-4 flex flex-col justify-center items-start lg:items-end gap-3 pt-4 lg:pt-0 lg:border-l lg:border-space-800 lg:pl-8">
+                  <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
+                    <Building className="w-4 h-4 text-cyan flex-shrink-0" />
+                    <span>{edu.faculty[lang]}</span>
+                  </div>
+                  <div
+                    className={`flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-lg border ${
+                      edu.isGraduated
+                        ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30'
+                        : 'text-cyan bg-cyan/10 border-cyan/30'
+                    }`}
+                  >
+                    {edu.isGraduated ? (
+                      <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                    ) : (
+                      <BookOpen className="w-4 h-4 flex-shrink-0" />
+                    )}
+                    <span>{edu.degree[lang]}</span>
                   </div>
                 </div>
-
-                <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan/15 border border-cyan/40 text-xs font-mono text-cyan font-semibold">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{lang === 'vi' ? '2022 - 2026 (Đã tốt nghiệp)' : '2022 - 2026 (Graduated)'}</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 my-2 border-y border-space-800">
-                <div>
-                  <span className="text-slate-400 font-mono text-xs block mb-1">
-                    {lang === 'vi' ? 'Ngành:' : 'Major:'}
-                  </span>
-                  <span className="text-white font-semibold text-sm sm:text-base">
-                    {education.major[lang]}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-slate-400 font-mono text-xs block mb-1">
-                    {lang === 'vi' ? 'Chuyên ngành:' : 'Specialization:'}
-                  </span>
-                  <span className="text-cyan font-semibold text-sm sm:text-base">
-                    {education.specialization[lang]}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-slate-400 font-mono text-xs block mb-1">
-                    {lang === 'vi' ? 'Trạng thái tốt nghiệp:' : 'Status:'}
-                  </span>
-                  <span className="text-emerald-400 font-mono text-xs flex items-center gap-1.5 font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-                    {lang === 'vi' ? 'Đã tốt nghiệp' : 'Graduated'}
-                  </span>
-                </div>
-              </div>
-
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-light">
-                {education.statusNote[lang]}
-              </p>
-            </div>
-
-            <div className="lg:col-span-4 flex flex-col justify-center items-start lg:items-end gap-3 pt-4 lg:pt-0 lg:border-l lg:border-space-800 lg:pl-8">
-              <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-                <Building className="w-4 h-4 text-cyan" />
-                <span>{lang === 'vi' ? 'Khoa Công Nghệ Thông Tin • HUFLIT' : 'Faculty of Information Technology • HUFLIT'}</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/30">
-                <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-                <span>{lang === 'vi' ? 'Bằng Cử Nhân Công Nghệ Thông Tin' : 'Bachelor of Information Technology'}</span>
               </div>
             </div>
-          </div>
+          ))}
         </div>
 
         {/* 2. FEATURED GOOGLE CERTIFICATIONS SHOWCASE (COURSERA 07/2026) */}
