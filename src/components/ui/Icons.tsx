@@ -30,6 +30,24 @@ export const FacebookIcon: React.FC<{ className?: string }> = ({ className = 'w-
   </svg>
 );
 
+export const ZaloIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg className={className} viewBox="0 0 48 48" fill="none">
+    <rect width="48" height="48" rx="12" fill="#0068FF" />
+    <text
+      x="24"
+      y="30.5"
+      textAnchor="middle"
+      fill="#FFFFFF"
+      fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+      fontWeight="800"
+      fontSize="17"
+      letterSpacing="-0.5"
+    >
+      Zalo
+    </text>
+  </svg>
+);
+
 export const GoogleIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
   <svg className={className} viewBox="0 0 24 24">
     <path

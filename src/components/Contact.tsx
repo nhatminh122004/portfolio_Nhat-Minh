@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin, Copy, Check, Send, Sparkles } from 'lucide-react';
 import { Language } from '../types';
 import { portfolioData } from '../data/portfolioData';
 import { playClick, playHover, playSuccess } from '../utils/soundEffects';
-import { LinkedInIcon, FacebookIcon } from './ui/Icons';
+import { LinkedInIcon, FacebookIcon, ZaloIcon } from './ui/Icons';
 
 interface ContactProps {
   lang: Language;
@@ -157,7 +157,7 @@ export const Contact: React.FC<ContactProps> = ({ lang }) => {
             <span className="text-xs font-mono text-slate-500">| Portfolio 2026</span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <a
               href={personal.contact.linkedin}
               target="_blank"
@@ -178,6 +178,27 @@ export const Contact: React.FC<ContactProps> = ({ lang }) => {
             >
               <FacebookIcon className="w-4 h-4 text-[#1877f2]" />
               <span>Facebook</span>
+            </a>
+
+            <a
+              href={personal.contact.zalo}
+              target="_blank"
+              rel="noopener noreferrer"
+              onMouseEnter={playHover}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-space-900 border border-space-800 text-xs font-mono text-slate-300 hover:text-cyan hover:border-cyan/40 transition-all shadow-sm"
+            >
+              <ZaloIcon className="w-4 h-4" />
+              <span>Zalo</span>
+            </a>
+
+            <a
+              href={`mailto:${personal.contact.email}`}
+              onMouseEnter={playHover}
+              title={personal.contact.email}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-space-900 border border-space-800 text-xs font-mono text-slate-300 hover:text-cyan hover:border-cyan/40 transition-all shadow-sm"
+            >
+              <Mail className="w-4 h-4 text-[#EA4335]" />
+              <span>Email</span>
             </a>
           </div>
         </div>

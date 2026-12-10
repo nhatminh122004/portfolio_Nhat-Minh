@@ -43,6 +43,7 @@ export const portfolioData = {
       },
       linkedin: 'https://www.linkedin.com/in/nguyennhatminh1/',
       facebook: 'https://www.facebook.com/nhatminh19122004/',
+      zalo: 'https://zalo.me/0364244786',
     },
   },
 
