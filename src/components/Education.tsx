@@ -82,7 +82,7 @@ export const Education: React.FC<EducationProps> = ({ lang }) => {
 
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-8 space-y-4">
-                  <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <div className="flex items-start sm:items-center justify-between gap-3 flex-wrap">
                     <div className="flex items-center gap-3.5 sm:gap-4">
                       <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/95 p-1.5 border border-cyan/30 flex items-center justify-center shadow-[0_0_20px_rgba(0,229,255,0.2)] flex-shrink-0 overflow-hidden">
                         <img
@@ -91,13 +91,18 @@ export const Education: React.FC<EducationProps> = ({ lang }) => {
                           className="w-full h-full object-contain"
                         />
                       </div>
-                      <div>
-                        <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400 block">
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span className="px-2 py-0.5 rounded-md bg-cyan/15 border border-cyan/30 text-[11px] font-mono font-bold text-cyan">
+                            {edu.order}
+                          </span>
+                          <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display text-white">
+                            {edu.institution[lang]}
+                          </h3>
+                        </div>
+                        <p className="text-xs sm:text-sm font-medium text-cyan/90 font-sans">
                           {edu.programLabel[lang]}
-                        </span>
-                        <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold font-display text-white">
-                          {edu.institution[lang]}
-                        </h3>
+                        </p>
                       </div>
                     </div>
 
@@ -123,7 +128,11 @@ export const Education: React.FC<EducationProps> = ({ lang }) => {
                     {edu.specialization && (
                       <div>
                         <span className="text-slate-400 font-mono text-xs block mb-1">
-                          {lang === 'vi' ? 'Chuyên ngành:' : 'Specialization:'}
+                          {'specializationLabel' in edu && edu.specializationLabel
+                            ? edu.specializationLabel[lang]
+                            : lang === 'vi'
+                            ? 'Chuyên ngành:'
+                            : 'Specialization:'}
                         </span>
                         <span className="text-cyan font-semibold text-sm sm:text-base">
                           {edu.specialization[lang]}

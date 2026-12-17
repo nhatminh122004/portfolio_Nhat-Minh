@@ -341,26 +341,73 @@ export const portfolioData = {
 
   education: [
     {
-      id: 'edu-dthu',
-      logo: './images/schools/dthu-logo.png',
+      id: 'edu-tdtu',
+      order: '01',
+      logo: './images/schools/tdtu-logo.png',
       programLabel: {
-        vi: 'Văn Bằng 2 Đại Học',
-        en: "Second Bachelor's Degree",
+        vi: 'Thạc sĩ Khoa học máy tính – Định hướng nghiên cứu',
+        en: 'Master of Science in Computer Science – Research Track',
       },
       institution: {
-        vi: 'Trường Đại Học Đồng Tháp (DThU)',
+        vi: 'Trường Đại học Tôn Đức Thắng (TDTU)',
+        en: 'Ton Duc Thang University (TDTU)',
+      },
+      degree: {
+        vi: 'Thạc sĩ Khoa học máy tính – Định hướng nghiên cứu',
+        en: 'M.Sc. in Computer Science (By Research)',
+      },
+      faculty: {
+        vi: 'Khoa Công nghệ thông tin • TDTU',
+        en: 'Faculty of Information Technology • TDTU',
+      },
+      major: {
+        vi: 'Khoa học máy tính',
+        en: 'Computer Science',
+      },
+      specializationLabel: {
+        vi: 'Định hướng:',
+        en: 'Track:',
+      },
+      specialization: {
+        vi: 'Định hướng nghiên cứu',
+        en: 'Research-Oriented',
+      },
+      period: {
+        vi: '2026',
+        en: '2026',
+      },
+      status: {
+        vi: 'Đang học',
+        en: 'In Progress',
+      },
+      isGraduated: false,
+      statusNote: {
+        vi: 'Phát triển năng lực nghiên cứu chuyên sâu trong lĩnh vực Khoa học máy tính, tập trung vào trí tuệ nhân tạo, học máy, phân tích dữ liệu và các phương pháp tính toán hiện đại. Hướng đến khả năng giải quyết những bài toán phức tạp bằng tư duy khoa học, chuyển hóa tri thức học thuật thành các giải pháp công nghệ có tính đổi mới, khả năng mở rộng và giá trị ứng dụng thực tiễn.',
+        en: 'Developing advanced research capabilities in Computer Science, focusing on artificial intelligence, machine learning, data analytics, and modern computational methods. Aimed at solving complex problems through scientific rigor and translating academic research into innovative, scalable technology solutions with real-world practical value.',
+      },
+    },
+    {
+      id: 'edu-dthu',
+      order: '02',
+      logo: './images/schools/dthu-logo.png',
+      programLabel: {
+        vi: 'Văn bằng 2 – Cử nhân Ngôn ngữ Anh',
+        en: "Second Bachelor's Degree – Bachelor of English Language",
+      },
+      institution: {
+        vi: 'Trường Đại học Đồng Tháp (DThU)',
         en: 'Dong Thap University (DThU)',
       },
       degree: {
-        vi: 'Văn Bằng 2 Cử Nhân Ngôn Ngữ Anh',
+        vi: 'Văn bằng 2 – Cử nhân Ngôn ngữ Anh',
         en: 'Second Bachelor of English Language',
       },
       faculty: {
-        vi: 'Khoa Ngoại Ngữ • DThU',
+        vi: 'Khoa Ngoại ngữ • DThU',
         en: 'Faculty of Foreign Languages • DThU',
       },
       major: {
-        vi: 'Ngôn Ngữ Anh',
+        vi: 'Ngôn ngữ Anh',
         en: 'English Language',
       },
       specialization: null,
@@ -374,35 +421,36 @@ export const portfolioData = {
       },
       isGraduated: false,
       statusNote: {
-        vi: 'Theo học chương trình Văn bằng 2 ngành Ngôn Ngữ Anh nhằm mở rộng tư duy ngôn ngữ học thuật và giao tiếp chuyên môn, kết hợp nền tảng công nghệ để tăng tốc nghiên cứu AI, làm việc xuyên biên giới và hội nhập quốc tế.',
-        en: "Pursuing a Second Bachelor's Degree in English Language to master academic and professional communication, pairing linguistic fluency with technical expertise for AI research, cross-border collaboration, and global integration.",
+        vi: 'Phát triển năng lực ngôn ngữ, tư duy phản biện, giao tiếp chuyên nghiệp và khả năng tiếp cận tri thức toàn cầu. Kết hợp thế mạnh ngôn ngữ với nền tảng công nghệ thông tin nhằm nâng cao năng lực nghiên cứu học thuật, tiếp cận các công nghệ tiên tiến, hợp tác đa văn hóa và mở rộng cơ hội phát triển trong môi trường làm việc quốc tế.',
+        en: 'Cultivating advanced linguistic proficiency, critical thinking, professional communication, and access to global knowledge. Integrating language strengths with an Information Technology foundation to elevate academic research, adopt frontier technologies, foster cross-cultural collaboration, and expand career opportunities in international environments.',
       },
     },
     {
       id: 'edu-huflit',
+      order: '03',
       logo: './images/schools/huflit-logo.png',
       programLabel: {
-        vi: 'Bậc Đại Học Chính Quy',
-        en: 'Undergraduate Degree Program',
+        vi: 'Cử nhân Công nghệ thông tin – Chuyên ngành Công nghệ phần mềm',
+        en: 'Bachelor of Information Technology – Software Engineering',
       },
       institution: {
-        vi: 'Trường Đại Học Ngoại Ngữ - Tin Học TP.HCM (HUFLIT)',
-        en: 'Ho Chi Minh City University of Foreign Languages - Information Technology (HUFLIT)',
+        vi: 'Trường Đại học Ngoại ngữ – Tin học TP. Hồ Chí Minh (HUFLIT)',
+        en: 'Ho Chi Minh City University of Foreign Languages – Information Technology (HUFLIT)',
       },
       degree: {
-        vi: 'Bằng Cử Nhân Công Nghệ Thông Tin',
+        vi: 'Bằng Cử nhân Công nghệ thông tin',
         en: 'Bachelor of Information Technology',
       },
       faculty: {
-        vi: 'Khoa Công Nghệ Thông Tin • HUFLIT',
+        vi: 'Khoa Công nghệ thông tin • HUFLIT',
         en: 'Faculty of Information Technology • HUFLIT',
       },
       major: {
-        vi: 'Công Nghệ Thông Tin',
+        vi: 'Công nghệ thông tin',
         en: 'Information Technology',
       },
       specialization: {
-        vi: 'Công Nghệ Phần Mềm',
+        vi: 'Công nghệ phần mềm',
         en: 'Software Engineering',
       },
       period: {
@@ -415,8 +463,8 @@ export const portfolioData = {
       },
       isGraduated: true,
       statusNote: {
-        vi: 'Chương trình đào tạo chuẩn quốc tế, trang bị tư duy giải thuật, phát triển phần mềm chuyên sâu và phương pháp luận kỹ thuật phần mềm. Đã chính thức tốt nghiệp.',
-        en: 'High-standard curriculum fostering software engineering principles, algorithm thinking, and scalable system design. Officially graduated.',
+        vi: 'Xây dựng nền tảng chuyên môn vững chắc về khoa học máy tính, tư duy thuật toán, lập trình, phân tích và thiết kế hệ thống, cùng quy trình phát triển phần mềm chuyên nghiệp. Hình thành năng lực giải quyết vấn đề bằng công nghệ, xây dựng các hệ thống phần mềm hiệu quả và ứng dụng giải pháp số vào thực tiễn, tạo tiền đề cho nghiên cứu chuyên sâu, đổi mới sáng tạo và chuyển đổi số.',
+        en: 'Built a strong technical foundation in computer science, algorithmic thinking, programming, systems analysis and design, and professional software engineering workflows. Developed practical technological problem-solving skills to architect efficient software systems and deploy digital solutions, laying the groundwork for advanced research, innovation, and digital transformation.',
       },
     },
   ],
