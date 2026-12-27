@@ -3,6 +3,9 @@ import { Volume2, VolumeX, Menu, X, Globe, Sparkles } from 'lucide-react';
 import { Language } from '../types';
 import { playClick, playHover } from '../utils/soundEffects';
 import { backgroundMusic, MusicState } from '../utils/backgroundMusic';
+import { HolidayModeToggle } from '../holidays/components/HolidayModeToggle';
+import { HolidayLogoAccessory } from '../holidays/components/HolidayLogoAccessory';
+import { HolidayHeaderGarland } from '../holidays/components/HolidayHeaderGarland';
 
 interface NavigationProps {
   lang: Language;
@@ -80,7 +83,7 @@ export const Navigation: React.FC<NavigationProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            {/* BRAND LOGO */}
+            {/* BRAND LOGO (WITH AUTOMATIC HOLIDAY HAT / CROWN ACCESSORY) */}
             <a
               href="#home"
               onClick={(e) => {
@@ -90,12 +93,15 @@ export const Navigation: React.FC<NavigationProps> = ({
               onMouseEnter={playHover}
               className="flex items-center gap-3 group cursor-pointer"
             >
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden p-1 bg-space-900 border border-cyan/40 group-hover:border-cyan transition-all duration-300 shadow-[0_0_15px_rgba(0,229,255,0.25)] group-hover:shadow-[0_0_22px_rgba(0,229,255,0.5)]">
-                <img
-                  src="./logo-tachne.png"
-                  alt="Neural Logo"
-                  className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(0,229,255,0.8)] transition-transform duration-300 group-hover:scale-110"
-                />
+              <div className="relative w-9 h-9 sm:w-10 sm:h-10 overflow-visible">
+                <HolidayLogoAccessory />
+                <div className="w-full h-full rounded-xl overflow-hidden p-1 bg-space-900 border border-cyan/40 group-hover:border-cyan transition-all duration-300 shadow-[0_0_15px_rgba(0,229,255,0.25)] group-hover:shadow-[0_0_22px_rgba(0,229,255,0.5)]">
+                  <img
+                    src="./logo-tachne.png"
+                    alt="Neural Logo"
+                    className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(0,229,255,0.8)] transition-transform duration-300 group-hover:scale-110"
+                  />
+                </div>
               </div>
               <div className="flex flex-col">
                 <span className="font-display font-bold text-base sm:text-lg tracking-wider text-white flex items-center gap-1.5">
@@ -149,8 +155,11 @@ export const Navigation: React.FC<NavigationProps> = ({
               })}
             </nav>
 
-            {/* CONTROLS (SOUND + LANG + MOBILE TOGGLE) */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            {/* CONTROLS (HOLIDAY + SOUND + LANG + MOBILE TOGGLE) */}
+            <div className="flex items-center gap-2 sm:gap-2.5">
+              {/* Vietnamese Holiday Mode Control */}
+              <HolidayModeToggle lang={lang} />
+
               {/* Background Music Toggle */}
               <button
                 data-music-toggle="true"
@@ -238,6 +247,8 @@ export const Navigation: React.FC<NavigationProps> = ({
             ))}
           </div>
         )}
+        {/* Full-Width Holiday Navbar Garland / LED Lights */}
+        <HolidayHeaderGarland />
       </header>
     </>
   );

@@ -1,0 +1,116 @@
+/* Site-wide visual theme transformation when a Vietnamese holiday is active */
+
+html[data-holiday] ::selection {
+  background-color: var(--holiday-primary, #00E5FF);
+  color: #03050B;
+}
+
+html[data-holiday] ::-webkit-scrollbar-thumb {
+  border-color: color-mix(in srgb, var(--holiday-primary, #00E5FF) 55%, transparent);
+}
+
+html[data-holiday] ::-webkit-scrollbar-thumb:hover {
+  background: var(--holiday-primary, #00E5FF);
+  box-shadow: 0 0 12px var(--holiday-primary, #00E5FF);
+}
+
+html[data-holiday] .holiday-ambient-aura {
+  opacity: 0.88;
+  background:
+    radial-gradient(75rem 28rem at 50% -4%, var(--holiday-glow, transparent), transparent 72%),
+    radial-gradient(42rem 32rem at 98% 18%, color-mix(in srgb, var(--holiday-secondary, transparent) 18%, transparent), transparent 76%),
+    radial-gradient(42rem 32rem at 2% 24%, color-mix(in srgb, var(--holiday-primary, transparent) 18%, transparent), transparent 76%),
+    radial-gradient(50rem 26rem at 50% 100%, color-mix(in srgb, var(--holiday-primary, transparent) 14%, transparent), transparent 75%);
+}
+
+/* Harmonize portfolio accents, cards, badges, and buttons across all 8 sections */
+html[data-holiday] .text-cyan {
+  color: var(--holiday-primary) !important;
+}
+
+html[data-holiday] .bg-cyan {
+  background-color: var(--holiday-primary) !important;
+}
+
+html[data-holiday] .bg-cyan\/10 {
+  background-color: color-mix(in srgb, var(--holiday-primary) 13%, transparent) !important;
+}
+
+html[data-holiday] .bg-cyan\/15 {
+  background-color: color-mix(in srgb, var(--holiday-primary) 19%, transparent) !important;
+}
+
+html[data-holiday] .border-cyan,
+html[data-holiday] .hover\:border-cyan:hover {
+  border-color: var(--holiday-primary) !important;
+}
+
+html[data-holiday] .border-cyan\/15,
+html[data-holiday] .border-cyan\/20,
+html[data-holiday] .border-cyan\/25,
+html[data-holiday] .border-cyan\/30,
+html[data-holiday] .border-cyan\/35,
+html[data-holiday] .border-cyan\/40,
+html[data-holiday] .border-cyan\/50,
+html[data-holiday] .border-cyan\/60,
+html[data-holiday] .hover\:border-cyan\/40:hover {
+  border-color: color-mix(in srgb, var(--holiday-primary) 42%, transparent) !important;
+}
+
+html[data-holiday] .text-glow {
+  text-shadow: 0 0 18px var(--holiday-glow) !important;
+}
+
+html[data-holiday] .cyber-panel {
+  border-color: color-mix(in srgb, var(--holiday-primary) 26%, transparent);
+}
+
+html[data-holiday] .cyber-panel:hover {
+  border-color: color-mix(in srgb, var(--holiday-primary) 55%, transparent);
+  box-shadow: 0 25px 60px var(--holiday-glow), 0 0 30px color-mix(in srgb, var(--holiday-secondary) 18%, transparent);
+}
+
+/* Re-tint primary cyan gradients (section numbers 01-06, primary CTA buttons, role ticker) */
+html[data-holiday] .from-cyan {
+  --tw-gradient-from: var(--holiday-primary) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: color-mix(in srgb, var(--holiday-primary) 0%, transparent) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html[data-holiday] .via-cyan {
+  --tw-gradient-to: color-mix(in srgb, var(--holiday-primary) 0%, transparent) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--holiday-primary) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+html[data-holiday] .via-sky-400,
+html[data-holiday] .via-sky-300 {
+  --tw-gradient-to: color-mix(in srgb, var(--holiday-secondary) 0%, transparent) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--holiday-secondary) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+html[data-holiday] .to-cyan,
+html[data-holiday] .to-sky-400,
+html[data-holiday] .to-sky-300 {
+  --tw-gradient-to: var(--holiday-secondary) var(--tw-gradient-to-position) !important;
+}
+
+html[data-holiday] .to-cyan\/30 {
+  --tw-gradient-to: color-mix(in srgb, var(--holiday-primary) 30%, transparent) var(--tw-gradient-to-position) !important;
+}
+
+/* Ensure dark text inside bright holiday CTA buttons (yellow/gold/ivory/green) stays ultra-crisp */
+html[data-holiday] button.text-space-950,
+html[data-holiday] a.text-space-950 {
+  color: #03050B !important;
+}
+
+/* Extra bottom breathing room in footer so floating holiday greeting banner never covers social buttons */
+html[data-holiday] footer#contact {
+  padding-bottom: 7.5rem;
+}
+
+/* Solemn muted presentation on July 27 National Remembrance Day */
+html[data-holiday="remembrance-day"] .holiday-ambient-aura {
+  opacity: 0.42;
+  background: radial-gradient(60rem 24rem at 50% 0%, rgba(200, 169, 110, 0.18), transparent 76%);
+}

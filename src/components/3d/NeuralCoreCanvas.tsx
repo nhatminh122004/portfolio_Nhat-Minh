@@ -1,9 +1,43 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { useHoliday } from '../../holidays/hooks/useHoliday';
 
 export const NeuralCoreCanvas: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
   const animFrameIdRef = useRef<number | null>(null);
+  const { activeHoliday } = useHoliday();
+
+  const targetPaletteRef = useRef<{
+    primary: THREE.Color;
+    secondary: THREE.Color;
+    accent: THREE.Color;
+    emissive: THREE.Color;
+  }>({
+    primary: new THREE.Color(0x00e5ff),
+    secondary: new THREE.Color(0x8b5cf6),
+    accent: new THREE.Color(0x38bdf8),
+    emissive: new THREE.Color(0x002640),
+  });
+
+  useEffect(() => {
+    if (activeHoliday) {
+      const { primary, secondary, accent } = activeHoliday.themeColors;
+      const pCol = new THREE.Color(primary);
+      targetPaletteRef.current = {
+        primary: pCol,
+        secondary: new THREE.Color(secondary),
+        accent: new THREE.Color(accent),
+        emissive: pCol.clone().multiplyScalar(0.24),
+      };
+    } else {
+      targetPaletteRef.current = {
+        primary: new THREE.Color(0x00e5ff),
+        secondary: new THREE.Color(0x8b5cf6),
+        accent: new THREE.Color(0x38bdf8),
+        emissive: new THREE.Color(0x002640),
+      };
+    }
+  }, [activeHoliday]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -405,6 +439,25 @@ export const NeuralCoreCanvas: React.FC = () => {
       // Ambient Starfield Drift
       starfield.rotation.y = -elapsed * 0.025;
       starfield.rotation.x = Math.sin(elapsed * 0.02) * 0.04;
+
+      // Smoothly morph 3D Quantum Core lighting & geometry palette to active Vietnamese holiday
+      const pal = targetPaletteRef.current;
+      mainCyanLight.color.lerp(pal.primary, 0.045);
+      deepVioletLight.color.lerp(pal.secondary, 0.045);
+      centerGlow.color.lerp(pal.accent, 0.045);
+      innerMat.emissive.lerp(pal.emissive, 0.045);
+      innerEdgesMat.color.lerp(pal.primary, 0.045);
+      heartMat.color.lerp(pal.secondary, 0.045);
+      exoWireMat.color.lerp(pal.accent, 0.045);
+      cyanNodeMat.color.lerp(pal.primary, 0.045);
+      violetNodeMat.color.lerp(pal.secondary, 0.045);
+      linesMat.color.lerp(pal.primary, 0.045);
+      (ring1.material as THREE.MeshBasicMaterial).color.lerp(pal.primary, 0.045);
+      (ring2.material as THREE.MeshBasicMaterial).color.lerp(pal.secondary, 0.045);
+      (ring3.material as THREE.MeshBasicMaterial).color.lerp(pal.accent, 0.045);
+      (ringOuter.material as THREE.MeshBasicMaterial).color.lerp(pal.primary, 0.045);
+      droneMat1.color.lerp(pal.primary, 0.045);
+      droneMat2.color.lerp(pal.secondary, 0.045);
 
       renderer.render(scene, camera);
     };

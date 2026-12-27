@@ -1,0 +1,132 @@
+/* Base layout & safety rules for the Automated Vietnamese Holiday Theme Engine */
+
+.holiday-overlay-root {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.holiday-ambient-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 0.6s ease;
+  background:
+    radial-gradient(65rem 22rem at 50% -4%, var(--holiday-glow, transparent), transparent 72%),
+    radial-gradient(36rem 24rem at 96% 12%, color-mix(in srgb, var(--holiday-secondary, transparent) 12%, transparent), transparent 75%),
+    radial-gradient(36rem 24rem at 4% 16%, color-mix(in srgb, var(--holiday-primary, transparent) 12%, transparent), transparent 75%);
+}
+
+@keyframes holidaySway {
+  0%, 100% {
+    transform: rotate(-3.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3.5deg) translateY(3px);
+  }
+}
+
+@keyframes holidayFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes holidaySpinUltraSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes holidaySpinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes holidayEcgDash {
+  0% {
+    stroke-dashoffset: 320;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes holidayCandleBreath {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scaleY(1.06);
+  }
+}
+
+.holiday-sway {
+  transform-origin: top center;
+  animation: holidaySway 5.6s ease-in-out infinite;
+}
+
+.holiday-float-slow {
+  animation: holidayFloatSlow 7s ease-in-out infinite;
+}
+
+.holiday-spin-drum {
+  animation: holidaySpinUltraSlow 72s linear infinite;
+}
+
+.holiday-spin-gear {
+  animation: holidaySpinUltraSlow 24s linear infinite;
+}
+
+.holiday-spin-gear-rev {
+  animation: holidaySpinReverseSlow 18s linear infinite;
+}
+
+.holiday-ecg-line {
+  stroke-dasharray: 320;
+  animation: holidayEcgDash 3.2s linear infinite;
+}
+
+.holiday-candle-flame {
+  transform-origin: bottom center;
+  animation: holidayCandleBreath 3.8s ease-in-out infinite;
+}
+
+/* Strictly honor OS reduced motion or manual user disable */
+@media (prefers-reduced-motion: reduce) {
+  .holiday-sway,
+  .holiday-float-slow,
+  .holiday-spin-drum,
+  .holiday-spin-gear,
+  .holiday-spin-gear-rev,
+  .holiday-ecg-line,
+  .holiday-candle-flame {
+    animation: none !important;
+  }
+}
+
+html[data-holiday-motion="off"] .holiday-sway,
+html[data-holiday-motion="off"] .holiday-float-slow,
+html[data-holiday-motion="off"] .holiday-spin-drum,
+html[data-holiday-motion="off"] .holiday-spin-gear,
+html[data-holiday-motion="off"] .holiday-spin-gear-rev,
+html[data-holiday-motion="off"] .holiday-ecg-line,
+html[data-holiday-motion="off"] .holiday-candle-flame {
+  animation: none !important;
+}

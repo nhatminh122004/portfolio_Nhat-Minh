@@ -12,6 +12,10 @@ import { Achievements } from './components/Achievements';
 import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { backgroundMusic } from './utils/backgroundMusic';
+import { HolidayProvider } from './holidays/components/HolidayProvider';
+import { HolidayOverlay } from './holidays/components/HolidayOverlay';
+import { HolidayBanner } from './holidays/components/HolidayBanner';
+import { HolidayPreviewPanel } from './holidays/components/HolidayPreviewPanel';
 
 export const App: React.FC = () => {
   const [lang, setLang] = useState<Language>(() => {
@@ -75,48 +79,57 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-space-950 text-slate-100 font-sans selection:bg-cyan selection:text-space-950 overflow-x-hidden">
-      {/* Precision Trailing Custom Cursor */}
-      <CustomCursor />
+    <HolidayProvider>
+      <div className="relative min-h-screen bg-space-950 text-slate-100 font-sans selection:bg-cyan selection:text-space-950 overflow-x-hidden">
+        {/* Precision Trailing Custom Cursor */}
+        <CustomCursor />
 
-      {/* Global Real Three.js 3D Neural Core Canvas Background (Refined soft contrast) */}
-      <div className="fixed inset-0 pointer-events-none z-0 opacity-75">
-        <NeuralCoreCanvas />
-        {/* Subtle Cyber Grid Overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.02] pointer-events-none"
-          style={{
-            backgroundImage: `linear-gradient(#00e5ff 1px, transparent 1px), linear-gradient(90deg, #00e5ff 1px, transparent 1px)`,
-            backgroundSize: '48px 48px',
-          }}
-        />
-        {/* Vignette Gradients */}
-        <div className="absolute inset-0 bg-radial-vignette pointer-events-none opacity-90" />
-      </div>
+        {/* Global Real Three.js 3D Neural Core Canvas Background (Refined soft contrast) */}
+        <div className="fixed inset-0 pointer-events-none z-0 opacity-75">
+          <NeuralCoreCanvas />
+          {/* Subtle Cyber Grid Overlay */}
+          <div
+            className="absolute inset-0 opacity-[0.02] pointer-events-none"
+            style={{
+              backgroundImage: `linear-gradient(#00e5ff 1px, transparent 1px), linear-gradient(90deg, #00e5ff 1px, transparent 1px)`,
+              backgroundSize: '48px 48px',
+            }}
+          />
+          {/* Vignette Gradients */}
+          <div className="absolute inset-0 bg-radial-vignette pointer-events-none opacity-90" />
+        </div>
 
-      {/* Navigation Header */}
-      <Navigation
-        lang={lang}
-        onLanguageChange={handleLanguageChange}
-        activeSection={activeSection}
-      />
+        {/* Automated Vietnamese Holiday Theme Overlay (non-blocking, lazy-loaded) */}
+        <HolidayOverlay />
 
-      {/* Main Content Sections */}
-      <main className="relative z-10">
-        <Hero
+        {/* Navigation Header */}
+        <Navigation
           lang={lang}
-          onExploreClick={() => scrollToSection('about')}
-          onContactClick={() => scrollToSection('contact')}
+          onLanguageChange={handleLanguageChange}
+          activeSection={activeSection}
         />
-        <About lang={lang} />
-        <ExperienceTimeline lang={lang} />
-        <ExpertiseNetwork lang={lang} />
-        <SelectedWork lang={lang} />
-        <Achievements lang={lang} />
-        <Education lang={lang} />
-        <Contact lang={lang} />
-      </main>
-    </div>
+
+        {/* Main Content Sections */}
+        <main className="relative z-10">
+          <Hero
+            lang={lang}
+            onExploreClick={() => scrollToSection('about')}
+            onContactClick={() => scrollToSection('contact')}
+          />
+          <About lang={lang} />
+          <ExperienceTimeline lang={lang} />
+          <ExpertiseNetwork lang={lang} />
+          <SelectedWork lang={lang} />
+          <Achievements lang={lang} />
+          <Education lang={lang} />
+          <Contact lang={lang} />
+        </main>
+
+        {/* Holiday Greeting Banner & Developer Preview Panel */}
+        <HolidayBanner lang={lang} />
+        <HolidayPreviewPanel lang={lang} />
+      </div>
+    </HolidayProvider>
   );
 };
 export default App;

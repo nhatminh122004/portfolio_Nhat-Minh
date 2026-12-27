@@ -4,6 +4,7 @@ import { Language } from '../types';
 import { portfolioData } from '../data/portfolioData';
 import { playClick, playHover } from '../utils/soundEffects';
 import { LinkedInIcon, FacebookIcon } from './ui/Icons';
+import { HolidayAvatarDecorator } from '../holidays/components/HolidayAvatarDecorator';
 
 interface HeroProps {
   lang: Language;
@@ -191,6 +192,9 @@ export const Hero: React.FC<HeroProps> = ({ lang, onExploreClick, onContactClick
         {/* RIGHT COLUMN: REFINED PROFILE AVATAR WITH HOLOGRAPHIC FRAME & GLOW */}
         <div className="lg:col-span-5 flex justify-center lg:justify-end my-4 lg:my-0">
           <div className="relative w-56 h-56 xs:w-64 xs:h-64 sm:w-80 sm:h-80 md:w-88 md:h-88 lg:w-96 lg:h-96 group">
+            {/* Automatic Vietnamese Holiday Portrait Hat / Blossom / Halo Frame */}
+            <HolidayAvatarDecorator />
+
             {/* Outer Holographic Glow Aura */}
             <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan via-sky-500 to-violet-accent opacity-35 filter blur-2xl sm:blur-3xl group-hover:opacity-70 transition-opacity duration-700 animate-pulse-slow" />
 
